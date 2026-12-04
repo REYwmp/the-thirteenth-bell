@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Thirteenth Bell</title><style>body{background:radial-gradient(ellipse at top,#344547,#101819 75%);color:#eee3ca;min-height:100vh;margin:0;font:19px Georgia,serif}main{max-width:720px;margin:auto;padding:8vh 6vw}small,footer{color:#d6b477;font:14px monospace}h1{font-size:clamp(40px,8vw,76px);border-bottom:3px double #9c825a;padding-bottom:24px}p{line-height:1.65;min-height:4em}button{font:inherit;background:#dfcfad;color:#192222;border:0;padding:12px;margin:4px;cursor:pointer}footer{margin-top:26px}</style><main><small>LONDON · COURT OF INQUEST · 1893</small><h1>The Thirteenth Bell</h1><h2></h2><p aria-live="polite"></p><section></section><footer></footer></main><script>
+const names=['Inquest Hall','Bell Archive','Copying Room','Clock Loft','Hidden Booth'];
+const scenes=['Three witnesses heard thirteen strokes at midnight. The court clock has only twelve. A draught stirs the plaster behind the bench.','One bell rope is taut. The others hang slack.','A death certificate lies face down beside a wet press.','Something taps inside the clock after the pendulum stops.','Three speaking tubes lead out of the booth. Which one carried the false stroke?'];
+const routes=[[1,2],[0,3],[0,3],[1,2],[0]], metals=['copper','brass','iron'];
+let night=0,room,moves,fork,trace,metal,learned=false,evidence=false,over=false,solved=false;
+function start(){if(solved){night=0;learned=evidence=solved=false}if(!night)metal=Math.floor(Math.random()*3);night++;room=0;moves=8;over=false;fork=1+Math.floor(Math.random()*3);trace=fork%3+1;show('You have eight moves before the porter seals the court.')}
+function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;document.querySelector('section').append(b)}
+function travel(to){room=to;moves--;over=!moves;show(over?'The porter turns his key. You escape with your notebook. Tomorrow he will redistribute the exhibits.':'')}
+function show(note){document.querySelector('h2').textContent=names[room];document.querySelector('p').textContent=scenes[room]+' '+note;document.querySelector('section').replaceChildren();document.querySelector('footer').textContent='Night '+night+' · Moves '+moves+' · Notebook: '+([learned?'hollow-wall test':'',evidence?metals[metal]+' filings':''].filter(Boolean).join(', ')||'empty');
+if(over){button(solved?'New case':'Return tomorrow',start);return}
+if(room===fork&&!learned)button('Examine tuning fork',()=>{learned=true;show('Against hollow plaster the fork gives a second note. Try the test behind the bench in Inquest Hall.')});
+if(room===trace&&!evidence)button('Inspect striker',()=>{evidence=true;show('Fresh '+metals[metal]+' filings cling to the striker. The speaking tube that carried its note must be made of the same metal.')});
+if(!room&&learned)button('Tap the wall behind the bench',()=>travel(4));
+if(room===4)metals.forEach((m,i)=>button('Listen at '+m,()=>{over=true;solved=i===metal;show(solved?'A clerk whispers the missing witness’s statement down the tube. Upstairs, the jury hears the voice of a dead man. The thirteenth stroke was the clerk’s cue. You take down every word.':'Your sleeve catches a trip bell. Boots strike the stairs. You escape with your notes.')}));
+routes[room].forEach(i=>button('Go to '+names[i],()=>travel(i)))}
+start();
+</script></html>
